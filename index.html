@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Senja — Coffee Shop &amp; Manual Brew</title>
+  <meta
+    name="description"
+    content="Kopi Senja: kedai kopi artisan dengan pilihan espresso, kopi susu gula aren, manual brew Nusantara, non-coffee, dan pastry hangat."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232c1810'/%3E%3Cpath d='M18 26h22v12a11 11 0 0 1-22 0V26z' fill='%23d9822b'/%3E%3Cpath d='M40 28h5a5 5 0 0 1 0 10h-5' fill='none' stroke='%23f5e9dc' stroke-width='3.5'/%3E%3Cpath d='M24 19c0-3 3-4 3-7M32 19c0-3 3-4 3-7' fill='none' stroke='%23f5e9dc' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bg: #fbf7f2;
+      --surface: #ffffff;
+      --surface-warm: #f3eadf;
+      --espresso: #2c1810;
+      --roast: #4b2c1d;
+      --text: #231712;
+      --text-muted: #6b564b;
+      --border: #e7d8c9;
+      --accent: #c86d1f;
+      --accent-dark: #a55412;
+      --accent-soft: #fdebd6;
+      --success: #15803d;
+      --radius: 18px;
+      --shadow: 0 14px 34px rgba(44, 24, 16, 0.09);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(251, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--espresso);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--espresso);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .nav-toggle span {
+      width: 24px;
+      height: 2.5px;
+      background: var(--espresso);
+      border-radius: 99px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-dark {
+      background: var(--espresso);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: var(--roast);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--espresso);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 4.5rem;
+      background: radial-gradient(circle at top right, rgba(200, 109, 31, 0.16) 0%, transparent 52%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.34rem 0.9rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      color: var(--espresso);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      margin: 0 0 1.75rem;
+      max-width: 55ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-highlights strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--espresso);
+    }
+
+    .hero-highlights span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Featured Card */
+    .featured-card {
+      background: linear-gradient(155deg, var(--espresso), var(--roast));
+      color: #fdf8f3;
+      border-radius: 24px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .featured-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .featured-tag {
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fbd3a8;
+    }
+
+    .featured-card h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.5rem;
+    }
+
+    .featured-card p {
+      margin: 0 0 1.35rem;
+      color: #e6d5c5;
+      font-size: 0.95rem;
+    }
+
+    .signature-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .signature-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .signature-info {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .signature-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .signature-item strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .signature-item small {
+      color: #d9c3ae;
+      font-size: 0.82rem;
+    }
+
+    .signature-price {
+      font-weight: 700;
+      color: #fbd3a8;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      margin: 0 0 0.65rem;
+      color: var(--espresso);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    /* Menu Controls */
+    .menu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .cat-btn {
+      padding: 0.62rem 1.05rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #ffffff;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 300px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .menu-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface-warm);
+    }
+
+    .menu-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-card:hover .menu-thumb {
+      transform: scale(1.04);
+    }
+
+    .menu-card-content {
+      padding: 1.2rem 1.3rem 1.3rem;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .menu-cat-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      color: var(--roast);
+    }
+
+    .menu-best {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .menu-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+      color: var(--espresso);
+    }
+
+    .menu-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .menu-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .menu-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 2rem 0;
+    }
+
+    /* Tentang & Kisah Berdirinya Kedai */
+    .story-box {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .story-media {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+    }
+
+    .story-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-content h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.45rem;
+      color: var(--espresso);
+    }
+
+    .story-content p {
+      margin: 0 0 0.95rem;
+      color: var(--text-muted);
+      font-size: 0.97rem;
+    }
+
+    .story-quote {
+      margin: 1rem 0 0;
+      padding: 0.9rem 1.1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--bg);
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--espresso);
+      font-size: 0.95rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+
+    .about-num {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .about-card h3 {
+      margin: 0 0 0.45rem;
+      color: var(--espresso);
+    }
+
+    .about-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Lokasi & Jam Buka */
+    .visit-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      background: linear-gradient(135deg, var(--espresso), #5c3420);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 2.3rem;
+      align-items: center;
+    }
+
+    .visit-box h2 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    }
+
+    .visit-box p {
+      margin: 0 0 1.2rem;
+      color: #ebdacb;
+    }
+
+    .visit-details {
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      color: #fdf6ee;
+    }
+
+    .hours-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    .hours-card h3 {
+      margin: 0 0 1rem;
+      font-size: 1.15rem;
+      color: #fbd3a8;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.94rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: 0;
+    }
+
+    /* Drawer Keranjang Pesanan */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 14, 9, 0.55);
+      z-index: 90;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop[hidden] {
+      display: none;
+    }
+
+    .drawer {
+      width: min(440px, 100%);
+      height: 100%;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--espresso);
+    }
+
+    .close-btn {
+      border: 0;
+      background: var(--surface-warm);
+      color: var(--espresso);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.2rem 1.4rem;
+      display: grid;
+      gap: 0.85rem;
+      align-content: start;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .cart-item h4 {
+      margin: 0 0 0.2rem;
+      font-size: 0.98rem;
+      color: var(--espresso);
+    }
+
+    .cart-item span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-foot {
+      padding: 1.2rem 1.4rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 0.95rem;
+      color: var(--espresso);
+    }
+
+    .order-field {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 0.65rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .payment-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin: 0.2rem 0 0.45rem;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pay-btn {
+      padding: 0.58rem 0.4rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pay-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .payment-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .qris-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .qris-code {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 4px;
+    }
+
+    .payment-detail strong {
+      display: block;
+      color: var(--espresso);
+      margin-bottom: 0.15rem;
+    }
+
+    .order-feedback {
+      margin: 0.65rem 0 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--success);
+      min-height: 1.3em;
+    }
+
+    .order-feedback.error {
+      color: #dc2626;
+    }
+
+    /* Barista Notification Badge, Toast & Modal */
+    .notif-dot {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .barista-toast {
+      position: fixed;
+      top: 86px;
+      right: 20px;
+      z-index: 120;
+      width: min(360px, calc(100% - 32px));
+      background: linear-gradient(135deg, var(--espresso), var(--roast));
+      color: #ffffff;
+      border: 1.5px solid #fbd3a8;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 18px 40px rgba(44, 24, 16, 0.35);
+      display: grid;
+      gap: 0.45rem;
+      animation: toastIn 0.25s ease;
+    }
+
+    .barista-toast[hidden] {
+      display: none;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: #fbd3a8;
+      font-size: 0.9rem;
+    }
+
+    .toast-close {
+      border: 0;
+      background: transparent;
+      color: #fbd3a8;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(25, 14, 9, 0.6);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .modal-card-wide {
+      width: min(760px, 100%);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .barista-head {
+      padding: 1.15rem 1.4rem;
+      background: var(--espresso);
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .barista-head h2 {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .barista-head small {
+      color: #fbd3a8;
+      font-size: 0.82rem;
+    }
+
+    .barista-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .barista-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding: 1rem 1.4rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .b-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      text-align: center;
+    }
+
+    .b-stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--espresso);
+    }
+
+    .b-stat span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .barista-queue {
+      padding: 1.2rem 1.4rem;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .order-ticket {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      background: var(--bg);
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .order-ticket.is-new {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(200, 109, 31, 0.16);
+    }
+
+    .ticket-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .status-menunggu {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .status-seduh {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .status-siap {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-selesai {
+      background: var(--surface-warm);
+      color: var(--text-muted);
+    }
+
+    .ticket-items {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .ticket-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+
+    .ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .demo-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.75rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .visit-box,
+      .story-box {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 1.2rem 4%;
+        flex-direction: column;
+        align-items: flex-start;
+        display: none;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .menu-grid,
+      .hero-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="top">
+    <div class="container nav-container">
+      <a href="#beranda" class="brand" aria-label="Beranda Kopi Senja">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 26h26v14a13 13 0 0 1-26 0V26z" fill="#d9822b" />
+            <path d="M40 28h6a6 6 0 0 1 0 12h-6" stroke="#fbf7f2" stroke-width="4" stroke-linecap="round" />
+            <path d="M22 18c0-3 3-4 3-7M31 18c0-3 3-4 3-7" stroke="#fbf7f2" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>Kopi Senja</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#beranda" class="nav-link">Beranda</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#tentang" class="nav-link">Tentang Kami</a>
+        <a href="#lokasi" class="nav-link">Lokasi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="baristaBtn">
+          Meja Barista <span class="notif-dot" id="baristaBadge" hidden>0</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="openCartBtn">
+          Pesanan (<span id="cartCount">0</span>)
+        </button>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">100% Arabika &amp; Robusta Pilihan Nusantara</span>
+          <h1>Seduhan Hangat untuk Menemani Setiap Ceritamu</h1>
+          <p class="hero-lead">
+            Disangrai segar setiap minggu dan diracik oleh barista berpengalaman. Nikmati kopi susu gula aren,
+            manual brew single origin, hingga pastry hangat langsung di tempat atau bawa pulang.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Lihat Daftar Menu</a>
+            <a href="#lokasi" class="btn btn-outline">Jam Buka &amp; Lokasi</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div>
+              <strong>Fresh Roasted</strong>
+              <span>Biji kopi disangrai tiap pekan</span>
+            </div>
+            <div>
+              <strong>16+ Pilihan Menu</strong>
+              <span>Coffee, Non-Coffee &amp; Pastry</span>
+            </div>
+            <div>
+              <strong>Wi-Fi &amp; Colokan</strong>
+              <span>Nyaman untuk kerja &amp; santai</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="featured-card" aria-label="Menu andalan hari ini">
+          <div class="featured-top">
+            <span class="featured-tag">Rekomendasi Barista</span>
+            <span>Buka 08.00 – 22.00</span>
+          </div>
+          <h2>Menu Favorit Pengunjung</h2>
+          <p>Pilihan paling sering dipesan di Kopi Senja hari ini.</p>
+
+          <div class="signature-list">
+            <div class="signature-item">
+              <div class="signature-info">
+                <img class="signature-thumb" src="images/kopi-susu-senja.jpg" alt="Es Kopi Susu Senja" />
+                <div>
+                  <strong>Es Kopi Susu Senja</strong>
+                  <small>Espresso double shot, susu segar, gula aren organik</small>
+                </div>
+              </div>
+              <span class="signature-price">Rp 22.000</span>
+            </div>
+            <div class="signature-item">
+              <div class="signature-info">
+                <img class="signature-thumb" src="images/manual-brew.jpg" alt="V60 Aceh Gayo Wine" />
+                <div>
+                  <strong>V60 Aceh Gayo Wine</strong>
+                  <small>Manual brew dengan aroma buah beri &amp; manis karamel</small>
+                </div>
+              </div>
+              <span class="signature-price">Rp 28.000</span>
+            </div>
+            <div class="signature-item">
+              <div class="signature-info">
+                <img class="signature-thumb" src="images/croissant-pastry.jpg" alt="Butter Croissant Hangat" />
+                <div>
+                  <strong>Butter Croissant Hangat</strong>
+                  <small>Renyah di luar, lembut berlapis mentega di dalam</small>
+                </div>
+              </div>
+              <span class="signature-price">Rp 24.000</span>
+            </div>
+          </div>
+
+          <a href="#menu" class="btn btn-primary" style="width: 100%;">Pesan dari Menu Lengkap</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Menu Lengkap -->
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Daftar Menu</span>
+          <h2>Pilih Seduhan &amp; Camilan Favoritmu</h2>
+          <p>Gunakan filter kategori atau kotak pencarian, lalu klik <strong>+ Pesan</strong> untuk memasukkan ke daftar pesanan.</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="category-tabs" role="tablist" aria-label="Filter kategori menu">
+            <button type="button" class="cat-btn active" data-category="semua" role="tab" aria-selected="true">
+              Semua
+            </button>
+            <button type="button" class="cat-btn" data-category="coffee" role="tab" aria-selected="false">
+              Espresso &amp; Kopi Susu
+            </button>
+            <button type="button" class="cat-btn" data-category="manual" role="tab" aria-selected="false">
+              Manual Brew
+            </button>
+            <button type="button" class="cat-btn" data-category="non-coffee" role="tab" aria-selected="false">
+              Non-Coffee
+            </button>
+            <button type="button" class="cat-btn" data-category="pastry" role="tab" aria-selected="false">
+              Pastry &amp; Snack
+            </button>
+          </div>
+
+          <div class="search-box">
+            <input
+              type="search"
+              id="menuSearch"
+              class="search-input"
+              placeholder="Cari menu kopi atau pastry..."
+              aria-label="Cari menu"
+            />
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+        <p class="empty-msg" id="menuEmpty" hidden>Menu yang kamu cari belum tersedia. Coba kata kunci lain.</p>
+      </div>
+    </section>
+
+    <!-- Tentang Kami & Alasan Pendirian -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Tentang &amp; Kisah Kopi Senja</span>
+          <h2>Mengapa Kopi Senja Didirikan?</h2>
+          <p>Lebih dari sekadar tempat minum kopi—kami lahir dari keinginan menghadirkan ruang jeda yang hangat selepas aktivitas harian.</p>
+        </div>
+
+        <div class="story-box">
+          <div class="story-media">
+            <img src="images/manual-brew.jpg" alt="Proses seduh manual V60 di Kopi Senja" />
+          </div>
+          <div class="story-content">
+            <h3>Berawal dari Kerinduan akan Ruang Ngopi Sore yang Tenang</h3>
+            <p>
+              Kopi Senja didirikan pada tahun 2022 dari sebuah keresahan sederhana: mencari tempat singgah di sore hari
+              yang tidak terlalu bising untuk berpikir dan berbincang, namun tetap terasa akrab seperti di rumah sendiri.
+            </p>
+            <p>
+              Selain itu, kami ingin menjembatani hasil panen <strong>petani kopi lokal Nusantara</strong>—mulai dari
+              Aceh Gayo, Toraja, hingga Kintamani—agar dapat dinikmati langsung oleh masyarakat dengan kualitas seduhan
+              terjaga dan harga yang tetap bersahabat.
+            </p>
+            <p>
+              Setiap cangkir kopi dan pastry hangat yang disajikan menjadi alasan bagi teman, keluarga, maupun pekerja
+              kreatif untuk duduk bersama, bertukar ide, dan pulang dengan hati yang lebih tenang.
+            </p>
+            <blockquote class="story-quote">
+              “Kami mendirikan Kopi Senja agar setiap orang punya tempat untuk melambat sejenak, menikmati kopi lokal
+              terbaik, dan merayakan percakapan yang bermakna.”
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <span class="about-num">01</span>
+            <h3>Biji Lokal Terbaik</h3>
+            <p>Kami bekerja sama dengan petani kopi Aceh Gayo, Toraja, Kintamani, dan Flores untuk kualitas rasa konsisten.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-num">02</span>
+            <h3>Racikan Sesuai Selera</h3>
+            <p>Bisa pilih tingkat kemanisan, es, atau opsi susu nabati (oat milk) agar setiap cangkir pas di lidahmu.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-num">03</span>
+            <h3>Ruang Nyaman &amp; Tenang</h3>
+            <p>Dilengkapi area indoor ber-AC, teras senja outdoor, musik akustik lembut, dan stopkontak di tiap meja.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi & Jam Buka -->
+    <section class="section section-alt" id="lokasi">
+      <div class="container">
+        <div class="visit-box">
+          <div>
+            <span class="pill" style="background: rgba(255,255,255,0.16); color: #fbd3a8;">Kunjungi Kedai Kami</span>
+            <h2>Mampir untuk Ngopi Sore atau Kerja Santai</h2>
+            <p>Tersedia area parkir luas, mushola bersih, dan layanan pesan antar lokal untuk sekitar area kedai.</p>
+            <div class="visit-details">
+              <div><strong>Alamat:</strong> Jl. Melati Senja No. 24, Bekasi / Jakarta Timur</div>
+              <div><strong>WhatsApp:</strong> 0812-3456-7890</div>
+              <div><strong>Instagram:</strong> @kopisenja.roastery</div>
+            </div>
+          </div>
+
+          <div class="hours-card">
+            <h3>Jam Operasional</h3>
+            <div class="hours-row">
+              <span>Senin – Kamis</span>
+              <strong>08.00 – 22.00 WIB</strong>
+            </div>
+            <div class="hours-row">
+              <span>Jumat</span>
+              <strong>08.00 – 23.00 WIB</strong>
+            </div>
+            <div class="hours-row">
+              <span>Sabtu – Minggu</span>
+              <strong>07.30 – 23.30 WIB</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Kopi Senja. Diseduh dengan sepenuh hati.</p>
+      <div class="footer-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#menu">Menu</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#lokasi">Lokasi</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer Keranjang Pesanan -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-head">
+        <h2 id="cartTitle">Daftar Pesanan</h2>
+        <button type="button" class="close-btn" id="closeCartBtn" aria-label="Tutup keranjang">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cartItems"></div>
+
+      <div class="drawer-foot">
+        <div class="cart-total">
+          <span>Total Pembayaran</span>
+          <span id="cartTotal">Rp 0</span>
+        </div>
+
+        <form id="orderForm" novalidate>
+          <input
+            type="text"
+            id="customerName"
+            class="order-field"
+            placeholder="Nama pemesan (contoh: Raka)"
+            required
+          />
+          <select id="orderType" class="order-field">
+            <option value="Dine-in (Makan di Tempat)">Dine-in (Makan di Tempat)</option>
+            <option value="Takeaway (Bawa Pulang)">Takeaway (Bawa Pulang)</option>
+          </select>
+
+          <span class="payment-label">Metode Pembayaran</span>
+          <div class="payment-options" role="radiogroup" aria-label="Pilih metode pembayaran">
+            <button type="button" class="pay-btn active" data-payment="QRIS" aria-pressed="true">QRIS</button>
+            <button type="button" class="pay-btn" data-payment="Debit" aria-pressed="false">Kartu Debit</button>
+            <button type="button" class="pay-btn" data-payment="GoPay" aria-pressed="false">GoPay</button>
+          </div>
+
+          <div class="payment-detail" id="paymentDetail"></div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Konfirmasi Pesanan</button>
+          <p class="order-feedback" id="orderFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notifikasi Pesanan Baru untuk Barista -->
+  <div class="barista-toast" id="baristaToast" role="alert" aria-live="assertive" hidden>
+    <div class="toast-head">
+      <span>Pesanan Baru Masuk!</span>
+      <button type="button" class="toast-close" id="closeToastBtn" aria-label="Tutup notifikasi">&times;</button>
+    </div>
+    <div id="toastBody" style="font-size: 0.9rem;"></div>
+    <button type="button" class="btn btn-primary btn-sm" id="openDeskFromToastBtn">Lihat di Meja Barista</button>
+  </div>
+
+  <!-- Modal Login Akun Barista -->
+  <div class="modal-backdrop" id="baristaLoginBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem;">
+        <h2 id="loginTitle" style="margin:0; font-size:1.2rem; color:var(--espresso);">Login Akun Barista</h2>
+        <button type="button" class="close-btn" id="closeLoginBtn" aria-label="Tutup login">&times;</button>
+      </div>
+      <div class="demo-hint">
+        <strong>Akun Demo Barista:</strong><br />
+        Username: <code>barista</code> &nbsp;|&nbsp; PIN / Sandi: <code>senja2026</code>
+      </div>
+      <form id="baristaLoginForm" novalidate>
+        <input type="text" id="baristaUsername" class="order-field" placeholder="Username barista" required />
+        <input type="password" id="baristaPassword" class="order-field" placeholder="Password / PIN barista" required />
+        <button type="submit" class="btn btn-dark" style="width: 100%;">Masuk ke Meja Barista</button>
+        <p class="order-feedback error" id="loginFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Meja Barista (Antrean Pesanan Real-Time) -->
+  <div class="modal-backdrop" id="baristaDeskBackdrop" hidden>
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="deskTitle">
+      <div class="barista-head">
+        <div>
+          <h2 id="deskTitle">Meja Barista — Antrean Pesanan</h2>
+          <small id="baristaProfileLabel">Masuk sebagai: Barista</small>
+        </div>
+        <div class="barista-head-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="soundToggleBtn">Suara Bel: Aktif</button>
+          <button type="button" class="btn btn-outline btn-sm" id="clearDoneBtn">Bersihkan Selesai</button>
+          <button type="button" class="btn btn-primary btn-sm" id="logoutBaristaBtn">Logout</button>
+          <button type="button" class="close-btn" id="closeDeskBtn" aria-label="Tutup meja barista">&times;</button>
+        </div>
+      </div>
+
+      <div class="barista-stats">
+        <div class="b-stat">
+          <strong id="countWaiting">0</strong>
+          <span>Menunggu</span>
+        </div>
+        <div class="b-stat">
+          <strong id="countBrewing">0</strong>
+          <span>Sedang Diseduh</span>
+        </div>
+        <div class="b-stat">
+          <strong id="countReady">0</strong>
+          <span>Siap / Selesai</span>
+        </div>
+      </div>
+
+      <div class="barista-queue" id="baristaQueue"></div>
+    </div>
+  </div>
+
+  <script>
+    const menuItems = [
+      // Espresso & Kopi Susu
+      {
+        id: 1,
+        name: "Es Kopi Susu Senja",
+        category: "coffee",
+        categoryLabel: "Espresso & Kopi Susu",
+        price: 22000,
+        bestSeller: true,
+        image: "images/kopi-susu-senja.jpg",
+        desc: "Perpaduan espresso house blend, susu segar creamy, dan gula aren organik.",
+      },
+      {
+        id: 2,
+        name: "Americano (Hot / Iced)",
+        category: "coffee",
+        categoryLabel: "Espresso & Kopi Susu",
+        price: 18000,
+        bestSeller: false,
+        image: "images/latte-espresso.jpg",
+        desc: "Espresso double shot dengan air mineral untuk rasa kopi bersih dan segar.",
+      },
+      {
+        id: 3,
+        name: "Caffè Latte",
+        category: "coffee",
+        categoryLabel: "Espresso & Kopi Susu",
+        price: 24000,
+        bestSeller: false,
+        image: "images/latte-espresso.jpg",
+        desc: "Espresso lembut berpadu steamed milk silky dengan foam tipis.",
+      },
+      {
+        id: 4,
+        name: "Cappuccino",
+        category: "coffee",
+        categoryLabel: "Espresso & Kopi Susu",
+        price: 24000,
+        bestSeller: false,
+        image: "images/latte-espresso.jpg",
+        desc: "Keseimbangan espresso pekat, susu hangat, dan microfoam tebal.",
+      },
+      {
+        id: 5,
+        name: "Caramel Macchiato",
+        category: "coffee",
+        categoryLabel: "Espresso & Kopi Susu",
+        price: 27000,
+        bestSeller: true,
+        image: "images/kopi-susu-senja.jpg",
+        desc: "Susu vanila hangat, espresso, dan saus karamel racikan sendiri.",
+      },
+      {
+        id: 6,
+        name: "Espresso Double Shot",
+        category: "coffee",
+        categoryLabel: "Espresso & Kopi Susu",
+        price: 16000,
+        bestSeller: false,
+        image: "images/latte-espresso.jpg",
+        desc: "Ekstraksi murni biji Arabika-Robusta dengan crema tebal dan aroma kuat.",
+      },
+
+      // Manual Brew
+      {
+        id: 7,
+        name: "V60 Aceh Gayo Wine",
+        category: "manual",
+        categoryLabel: "Manual Brew",
+        price: 28000,
+        bestSeller: true,
+        image: "images/manual-brew.jpg",
+        desc: "Seduhan filter dengan karakter buah beri, manis lembut, dan aftertaste bersih.",
+      },
+      {
+        id: 8,
+        name: "Kalita Wave Toraja Sapan",
+        category: "manual",
+        categoryLabel: "Manual Brew",
+        price: 27000,
+        bestSeller: false,
+        image: "images/manual-brew.jpg",
+        desc: "Body medium-tebal dengan sentuhan cokelat hitam dan rempah hangat.",
+      },
+      {
+        id: 9,
+        name: "Japanese Iced Kintamani",
+        category: "manual",
+        categoryLabel: "Manual Brew",
+        price: 28000,
+        bestSeller: false,
+        image: "images/kopi-susu-senja.jpg",
+        desc: "Kopi Bali Kintamani diseduh langsung di atas es, segar dengan aroma jeruk.",
+      },
+
+      // Non-Coffee
+      {
+        id: 10,
+        name: "Uji Matcha Latte",
+        category: "non-coffee",
+        categoryLabel: "Non-Coffee",
+        price: 26000,
+        bestSeller: true,
+        image: "images/matcha-noncoffee.jpg",
+        desc: "Bubuk matcha Jepang autentik dikocok lembut bersama susu segar.",
+      },
+      {
+        id: 11,
+        name: "Belgian Dark Chocolate",
+        category: "non-coffee",
+        categoryLabel: "Non-Coffee",
+        price: 25000,
+        bestSeller: false,
+        image: "images/matcha-noncoffee.jpg",
+        desc: "Cokelat hitam pekat yang kaya rasa, tersedia hangat maupun dingin.",
+      },
+      {
+        id: 12,
+        name: "Teh Tarik Rempah",
+        category: "non-coffee",
+        categoryLabel: "Non-Coffee",
+        price: 20000,
+        bestSeller: false,
+        image: "images/kopi-susu-senja.jpg",
+        desc: "Teh hitam pilihan berpadu kayu manis, kapulaga, dan susu evaporasi.",
+      },
+      {
+        id: 13,
+        name: "Lychee Yakult Sparkle",
+        category: "non-coffee",
+        categoryLabel: "Non-Coffee",
+        price: 23000,
+        bestSeller: false,
+        image: "images/matcha-noncoffee.jpg",
+        desc: "Minuman soda segar dengan sirup leci, buah leci utuh, dan Yakult.",
+      },
+
+      // Pastry & Snack
+      {
+        id: 14,
+        name: "Butter Croissant",
+        category: "pastry",
+        categoryLabel: "Pastry & Snack",
+        price: 24000,
+        bestSeller: true,
+        image: "images/croissant-pastry.jpg",
+        desc: "Croissant renyah keemasan dengan aroma mentega Prancis yang harum.",
+      },
+      {
+        id: 15,
+        name: "Pain au Chocolat",
+        category: "pastry",
+        categoryLabel: "Pastry & Snack",
+        price: 26000,
+        bestSeller: false,
+        image: "images/croissant-pastry.jpg",
+        desc: "Pastry berlapis renyah berisi batang cokelat hitam lumer di tengahnya.",
+      },
+      {
+        id: 16,
+        name: "Banana Bread Panggang",
+        category: "pastry",
+        categoryLabel: "Pastry & Snack",
+        price: 21000,
+        bestSeller: false,
+        image: "images/pisang-snack.jpg",
+        desc: "Kue pisang lembut dengan taburan kacang kenari dan kayu manis.",
+      },
+      {
+        id: 17,
+        name: "Pisang Goreng Gula Aren",
+        category: "pastry",
+        categoryLabel: "Pastry & Snack",
+        price: 19000,
+        bestSeller: false,
+        image: "images/pisang-snack.jpg",
+        desc: "Pisang kepok krispi disajikan hangat dengan siraman saus gula aren.",
+      },
+    ];
+
+    const formatRupiah = (val) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0,
+      }).format(val);
+
+    // Navbar Mobile
+    const navToggle = document.getElementById("navToggle");
+    const navMenu = document.getElementById("navMenu");
+    if (navToggle && navMenu) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      navMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // Menu & Filter
+    const menuGrid = document.getElementById("menuGrid");
+    const menuEmpty = document.getElementById("menuEmpty");
+    const menuSearch = document.getElementById("menuSearch");
+    const categoryButtons = document.querySelectorAll(".cat-btn");
+
+    let activeCategory = "semua";
+    const cart = new Map(); // id -> { item, qty }
+
+    function renderMenu() {
+      const query = (menuSearch.value || "").trim().toLowerCase();
+      const filtered = menuItems.filter((item) => {
+        const matchCat = activeCategory === "semua" || item.category === activeCategory;
+        const matchText =
+          item.name.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.categoryLabel.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      menuGrid.innerHTML = "";
+      menuEmpty.hidden = filtered.length > 0;
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "menu-card";
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "menu-thumb-wrap";
+        const thumbImg = document.createElement("img");
+        thumbImg.className = "menu-thumb";
+        thumbImg.src = item.image;
+        thumbImg.alt = item.name;
+        thumbImg.loading = "lazy";
+        thumbWrap.appendChild(thumbImg);
+
+        const content = document.createElement("div");
+        content.className = "menu-card-content";
+
+        const body = document.createElement("div");
+
+        const top = document.createElement("div");
+        top.className = "menu-card-top";
+
+        const catBadge = document.createElement("span");
+        catBadge.className = "menu-cat-badge";
+        catBadge.textContent = item.categoryLabel;
+        top.appendChild(catBadge);
+
+        if (item.bestSeller) {
+          const best = document.createElement("span");
+          best.className = "menu-best";
+          best.textContent = "Favorit";
+          top.appendChild(best);
+        }
+
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+
+        const desc = document.createElement("p");
+        desc.textContent = item.desc;
+
+        body.append(top, title, desc);
+
+        const foot = document.createElement("div");
+        foot.className = "menu-card-foot";
+
+        const price = document.createElement("strong");
+        price.className = "menu-price";
+        price.textContent = formatRupiah(item.price);
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn btn-dark btn-sm";
+        addBtn.textContent = "+ Pesan";
+        addBtn.addEventListener("click", () => addToCart(item));
+
+        foot.append(price, addBtn);
+        content.append(body, foot);
+        card.append(thumbWrap, content);
+        menuGrid.appendChild(card);
+      });
+    }
+
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.category;
+        categoryButtons.forEach((item) => {
+          const active = item === btn;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", String(active));
+        });
+        renderMenu();
+      });
+    });
+
+    menuSearch.addEventListener("input", renderMenu);
+
+    // Keranjang Pesanan
+    const cartCountEl = document.getElementById("cartCount");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const orderForm = document.getElementById("orderForm");
+    const customerNameInput = document.getElementById("customerName");
+    const orderTypeSelect = document.getElementById("orderType");
+    const paymentButtons = document.querySelectorAll(".pay-btn");
+    const paymentDetailEl = document.getElementById("paymentDetail");
+    const orderFeedback = document.getElementById("orderFeedback");
+
+    let selectedPayment = "QRIS";
+
+    function renderPaymentDetail() {
+      if (!paymentDetailEl) return;
+
+      if (selectedPayment === "QRIS") {
+        paymentDetailEl.innerHTML = `
+          <div class="qris-box">
+            <svg class="qris-code" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Kode QRIS Kopi Senja">
+              <rect x="4" y="4" width="18" height="18" fill="none" stroke="#2c1810" stroke-width="4"/>
+              <rect x="10" y="10" width="6" height="6" fill="#2c1810"/>
+              <rect x="42" y="4" width="18" height="18" fill="none" stroke="#2c1810" stroke-width="4"/>
+              <rect x="48" y="10" width="6" height="6" fill="#2c1810"/>
+              <rect x="4" y="42" width="18" height="18" fill="none" stroke="#2c1810" stroke-width="4"/>
+              <rect x="10" y="48" width="6" height="6" fill="#2c1810"/>
+              <rect x="28" y="8" width="8" height="8" fill="#c86d1f"/>
+              <rect x="26" y="26" width="12" height="12" fill="#2c1810"/>
+              <rect x="44" y="28" width="6" height="14" fill="#2c1810"/>
+              <rect x="28" y="46" width="14" height="6" fill="#2c1810"/>
+              <rect x="48" y="48" width="12" height="12" fill="#c86d1f"/>
+            </svg>
+            <div>
+              <strong>Bayar via QRIS (NMID: ID10260004821)</strong>
+              <span>Scan QR dari BCA, Mandiri, DANA, OVO, ShopeePay, atau mobile banking lainnya.</span>
+            </div>
+          </div>
+        `;
+      } else if (selectedPayment === "Debit") {
+        paymentDetailEl.innerHTML = `
+          <div>
+            <strong>Kartu Debit (Mesin EDC Kasir)</strong>
+            <select id="debitBank" class="order-field" style="margin: 0.45rem 0 0.2rem;">
+              <option value="Debit BCA">Debit BCA</option>
+              <option value="Debit Mandiri">Debit Mandiri</option>
+              <option value="Debit BNI">Debit BNI</option>
+              <option value="Debit BRI">Debit BRI</option>
+            </select>
+            <span>Tap atau masukkan kartu debit di mesin EDC saat pengambilan pesanan.</span>
+          </div>
+        `;
+      } else if (selectedPayment === "GoPay") {
+        paymentDetailEl.innerHTML = `
+          <div>
+            <strong>Dompet Digital GoPay</strong>
+            <span>Nomor GoPay Kopi Senja: <b>0812-3456-7890</b> (a.n. Kedai Kopi Senja)</span>
+            <input type="tel" id="gopayPhone" class="order-field" style="margin: 0.5rem 0 0;" placeholder="Nomor HP GoPay Anda (contoh: 0812xxxx)" />
+          </div>
+        `;
+      }
+    }
+
+    paymentButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedPayment = btn.dataset.payment;
+        paymentButtons.forEach((item) => {
+          const active = item === btn;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        renderPaymentDetail();
+      });
+    });
+
+    function addToCart(item) {
+      const existing = cart.get(item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.set(item.id, { item, qty: 1 });
+      }
+      orderFeedback.textContent = "";
+      renderCart();
+    }
+
+    function changeQty(itemId, delta) {
+      const entry = cart.get(itemId);
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) {
+        cart.delete(itemId);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      let totalCount = 0;
+      let totalPrice = 0;
+      cartItemsEl.innerHTML = "";
+
+      if (cart.size === 0) {
+        const empty = document.createElement("p");
+        empty.style.color = "var(--text-muted)";
+        empty.textContent = "Belum ada menu dipilih. Klik '+ Pesan' pada menu untuk menambahkan.";
+        cartItemsEl.appendChild(empty);
+      } else {
+        cart.forEach(({ item, qty }) => {
+          totalCount += qty;
+          totalPrice += item.price * qty;
+
+          const row = document.createElement("div");
+          row.className = "cart-item";
+
+          const info = document.createElement("div");
+          const name = document.createElement("h4");
+          name.textContent = item.name;
+          const sub = document.createElement("span");
+          sub.textContent = `${formatRupiah(item.price)} x ${qty}`;
+          info.append(name, sub);
+
+          const controls = document.createElement("div");
+          controls.className = "qty-controls";
+
+          const minus = document.createElement("button");
+          minus.type = "button";
+          minus.className = "qty-btn";
+          minus.textContent = "−";
+          minus.setAttribute("aria-label", `Kurangi ${item.name}`);
+          minus.addEventListener("click", () => changeQty(item.id, -1));
+
+          const qtyLabel = document.createElement("strong");
+          qtyLabel.textContent = String(qty);
+
+          const plus = document.createElement("button");
+          plus.type = "button";
+          plus.className = "qty-btn";
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", `Tambah ${item.name}`);
+          plus.addEventListener("click", () => changeQty(item.id, 1));
+
+          controls.append(minus, qtyLabel, plus);
+          row.append(info, controls);
+          cartItemsEl.appendChild(row);
+        });
+      }
+
+      cartCountEl.textContent = String(totalCount);
+      cartTotalEl.textContent = formatRupiah(totalPrice);
+    }
+
+    openCartBtn.addEventListener("click", () => {
+      cartBackdrop.hidden = false;
+    });
+
+    closeCartBtn.addEventListener("click", () => {
+      cartBackdrop.hidden = true;
+    });
+
+    cartBackdrop.addEventListener("click", (event) => {
+      if (event.target === cartBackdrop) {
+        cartBackdrop.hidden = true;
+      }
+    });
+
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (cart.size === 0) {
+        orderFeedback.textContent = "Pilih minimal 1 menu terlebih dahulu.";
+        orderFeedback.classList.add("error");
+        return;
+      }
+
+      const customer = customerNameInput.value.trim();
+      if (customer.length < 2) {
+        orderFeedback.textContent = "Mohon isi nama pemesan minimal 2 karakter.";
+        orderFeedback.classList.add("error");
+        customerNameInput.focus();
+        return;
+      }
+
+      const mode = orderTypeSelect.value;
+      const total = cartTotalEl.textContent;
+      let totalNumeric = 0;
+      const orderedItems = [];
+      cart.forEach(({ item, qty }) => {
+        totalNumeric += item.price * qty;
+        orderedItems.push({ name: item.name, qty, price: item.price });
+      });
+
+      let paymentLabel = selectedPayment;
+
+      if (selectedPayment === "Debit") {
+        const debitBank = document.getElementById("debitBank");
+        paymentLabel = debitBank ? debitBank.value : "Kartu Debit";
+      } else if (selectedPayment === "GoPay") {
+        const gopayPhone = document.getElementById("gopayPhone");
+        const phone = gopayPhone ? gopayPhone.value.trim() : "";
+        if (phone.length < 9) {
+          orderFeedback.textContent = "Mohon isi nomor HP GoPay yang valid (minimal 9 digit).";
+          orderFeedback.classList.add("error");
+          if (gopayPhone) gopayPhone.focus();
+          return;
+        }
+        paymentLabel = `GoPay (${phone})`;
+      }
+
+      const newOrder = createIncomingOrder({
+        customer,
+        orderType: mode,
+        paymentMethod: paymentLabel,
+        items: orderedItems,
+        totalNumeric,
+        totalFormatted: total,
+      });
+
+      orderFeedback.classList.remove("error");
+      orderFeedback.textContent = `Pesanan atas nama ${customer} (${mode}) senilai ${total} via ${paymentLabel} siap diproses oleh barista!`;
+      orderFeedback.textContent = `Pesanan ${newOrder.id} atas nama ${customer} (${mode}) senilai ${total} via ${paymentLabel} telah dikirim ke meja barista!`;
+      cart.clear();
+      orderForm.reset();
+      renderCart();
+      renderPaymentDetail();
+    });
+
+    // =========================================================================
+    // AKUN BARISTA & NOTIFIKASI PESANAN REAL-TIME (ANTAR-TAB & LOKAL)
+    // =========================================================================
+    const ORDERS_STORAGE_KEY = "kopi_senja_orders_v1";
+    const BARISTA_SESSION_KEY = "kopi_senja_barista_user";
+    const BARISTA_ACCOUNTS = {
+      barista: { password: "senja2026", displayName: "Andi (Head Barista)" },
+      kasir: { password: "senja2026", displayName: "Sari (Barista & Kasir)" },
+    };
+
+    const baristaBtn = document.getElementById("baristaBtn");
+    const baristaBadge = document.getElementById("baristaBadge");
+    const baristaToast = document.getElementById("baristaToast");
+    const toastBody = document.getElementById("toastBody");
+    const closeToastBtn = document.getElementById("closeToastBtn");
+    const openDeskFromToastBtn = document.getElementById("openDeskFromToastBtn");
+
+    const baristaLoginBackdrop = document.getElementById("baristaLoginBackdrop");
+    const closeLoginBtn = document.getElementById("closeLoginBtn");
+    const baristaLoginForm = document.getElementById("baristaLoginForm");
+    const baristaUsernameInput = document.getElementById("baristaUsername");
+    const baristaPasswordInput = document.getElementById("baristaPassword");
+    const loginFeedback = document.getElementById("loginFeedback");
+
+    const baristaDeskBackdrop = document.getElementById("baristaDeskBackdrop");
+    const closeDeskBtn = document.getElementById("closeDeskBtn");
+    const baristaProfileLabel = document.getElementById("baristaProfileLabel");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const clearDoneBtn = document.getElementById("clearDoneBtn");
+    const logoutBaristaBtn = document.getElementById("logoutBaristaBtn");
+    const countWaitingEl = document.getElementById("countWaiting");
+    const countBrewingEl = document.getElementById("countBrewing");
+    const countReadyEl = document.getElementById("countReady");
+    const baristaQueueEl = document.getElementById("baristaQueue");
+
+    const orderChannel = "BroadcastChannel" in window ? new BroadcastChannel("kopi_senja_orders") : null;
+    let soundEnabled = true;
+    let toastTimer = null;
+    let lastNotifiedOrderId = null;
+
+    function getLoggedBarista() {
+      try {
+        const raw = sessionStorage.getItem(BARISTA_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function setLoggedBarista(user) {
+      try {
+        if (user) {
+          sessionStorage.setItem(BARISTA_SESSION_KEY, JSON.stringify(user));
+        } else {
+          sessionStorage.removeItem(BARISTA_SESSION_KEY);
+        }
+      } catch {
+        // Abaikan jika sessionStorage dibatasi
+      }
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(orders) {
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      } catch {
+        // Abaikan jika localStorage dibatasi
+      }
+    }
+
+    function playBaristaChime() {
+      if (!soundEnabled) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [784, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.36);
+        });
+      } catch {
+        // Abaikan jika audio diblokir browser sebelum interaksi
+      }
+    }
+
+    function showBaristaNotification(order) {
+      if (!order || order.id === lastNotifiedOrderId) return;
+      const activeBarista = getLoggedBarista();
+      if (!activeBarista) return;
+
+      lastNotifiedOrderId = order.id;
+      playBaristaChime();
+      const summary = order.items.map((it) => `${it.qty}x ${it.name}`).join(", ");
+      toastBody.textContent = `${order.id} • ${order.customer} (${order.paymentMethod}) — ${summary} [${order.totalFormatted}]`;
+      baristaToast.hidden = false;
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        baristaToast.hidden = true;
+      }, 9000);
+    }
+
+    function createIncomingOrder(orderData) {
+      const orders = loadOrders();
+      const orderNum = orders.length + 101;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+      const newOrder = {
+        id: `#KS-${orderNum}`,
+        customer: orderData.customer,
+        orderType: orderData.orderType,
+        paymentMethod: orderData.paymentMethod,
+        items: orderData.items,
+        totalNumeric: orderData.totalNumeric,
+        totalFormatted: orderData.totalFormatted,
+        status: "menunggu",
+        createdAt: timeStr,
+      };
+
+      orders.unshift(newOrder);
+      saveOrders(orders);
+      renderBaristaUI();
+      showBaristaNotification(newOrder);
+
+      if (orderChannel) {
+        orderChannel.postMessage({ type: "NEW_ORDER", order: newOrder });
+      }
+      return newOrder;
+    }
+
+    function updateOrderStatus(orderId, nextStatus) {
+      const orders = loadOrders().map((ord) =>
+        ord.id === orderId ? { ...ord, status: nextStatus } : ord
+      );
+      saveOrders(orders);
+      renderBaristaUI();
+      if (orderChannel) {
+        orderChannel.postMessage({ type: "ORDERS_UPDATED" });
+      }
+    }
+
+    function renderBaristaUI() {
+      const activeBarista = getLoggedBarista();
+      const orders = loadOrders();
+      const waiting = orders.filter((o) => o.status === "menunggu").length;
+      const brewing = orders.filter((o) => o.status === "seduh").length;
+      const readyOrDone = orders.filter((o) => o.status === "siap" || o.status === "selesai").length;
+
+      if (activeBarista && waiting > 0) {
+        baristaBadge.textContent = String(waiting);
+        baristaBadge.hidden = false;
+      } else {
+        baristaBadge.hidden = true;
+      }
+
+      if (!activeBarista) return;
+
+      baristaProfileLabel.textContent = `Masuk sebagai: ${activeBarista.displayName}`;
+      countWaitingEl.textContent = String(waiting);
+      countBrewingEl.textContent = String(brewing);
+      countReadyEl.textContent = String(readyOrDone);
+
+      baristaQueueEl.innerHTML = "";
+      if (orders.length === 0) {
+        const empty = document.createElement("p");
+        empty.style.color = "var(--text-muted)";
+        empty.style.textAlign = "center";
+        empty.textContent = "Belum ada pesanan masuk. Saat customer memesan, notifikasi akan muncul otomatis di sini.";
+        baristaQueueEl.appendChild(empty);
+        return;
+      }
+
+      const statusLabels = {
+        menunggu: "Menunggu",
+        seduh: "Sedang Diseduh",
+        siap: "Siap Diambil",
+        selesai: "Selesai",
+      };
+
+      orders.forEach((order) => {
+        const ticket = document.createElement("article");
+        ticket.className = `order-ticket${order.status === "menunggu" ? " is-new" : ""}`;
+
+        const top = document.createElement("div");
+        top.className = "ticket-top";
+
+        const titleWrap = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = `${order.id} — ${order.customer}`;
+        const sub = document.createElement("div");
+        sub.style.fontSize = "0.82rem";
+        sub.style.color = "var(--text-muted)";
+        sub.textContent = `${order.createdAt} WIB • ${order.orderType} • ${order.paymentMethod}`;
+        titleWrap.append(title, sub);
+
+        const pill = document.createElement("span");
+        pill.className = `status-pill status-${order.status}`;
+        pill.textContent = statusLabels[order.status] || order.status;
+
+        top.append(titleWrap, pill);
+
+        const list = document.createElement("ul");
+        list.className = "ticket-items";
+        order.items.forEach((it) => {
+          const li = document.createElement("li");
+          li.textContent = `${it.qty}x ${it.name} (${formatRupiah(it.price * it.qty)})`;
+          list.appendChild(li);
+        });
+
+        const foot = document.createElement("div");
+        foot.className = "ticket-foot";
+
+        const totalEl = document.createElement("strong");
+        totalEl.textContent = `Total: ${order.totalFormatted}`;
+
+        const actions = document.createElement("div");
+        actions.className = "ticket-actions";
+
+        if (order.status === "menunggu") {
+          const brewBtn = document.createElement("button");
+          brewBtn.type = "button";
+          brewBtn.className = "btn btn-primary btn-sm";
+          brewBtn.textContent = "Mulai Seduh";
+          brewBtn.addEventListener("click", () => updateOrderStatus(order.id, "seduh"));
+          actions.appendChild(brewBtn);
+        } else if (order.status === "seduh") {
+          const readyBtn = document.createElement("button");
+          readyBtn.type = "button";
+          readyBtn.className = "btn btn-primary btn-sm";
+          readyBtn.textContent = "Siap Diambil";
+          readyBtn.addEventListener("click", () => updateOrderStatus(order.id, "siap"));
+          actions.appendChild(readyBtn);
+        } else if (order.status === "siap") {
+          const doneBtn = document.createElement("button");
+          doneBtn.type = "button";
+          doneBtn.className = "btn btn-dark btn-sm";
+          doneBtn.textContent = "Selesai";
+          doneBtn.addEventListener("click", () => updateOrderStatus(order.id, "selesai"));
+          actions.appendChild(doneBtn);
+        }
+
+        foot.append(totalEl, actions);
+        ticket.append(top, list, foot);
+        baristaQueueEl.appendChild(ticket);
+      });
+    }
+
+    function openBaristaArea() {
+      if (getLoggedBarista()) {
+        renderBaristaUI();
+        baristaDeskBackdrop.hidden = false;
+      } else {
+        loginFeedback.textContent = "";
+        baristaLoginBackdrop.hidden = false;
+        baristaUsernameInput.focus();
+      }
+    }
+
+    baristaBtn.addEventListener("click", openBaristaArea);
+    openDeskFromToastBtn.addEventListener("click", () => {
+      baristaToast.hidden = true;
+      openBaristaArea();
+    });
+    closeToastBtn.addEventListener("click", () => {
+      baristaToast.hidden = true;
+    });
+    closeLoginBtn.addEventListener("click", () => {
+      baristaLoginBackdrop.hidden = true;
+    });
+    closeDeskBtn.addEventListener("click", () => {
+      baristaDeskBackdrop.hidden = true;
+    });
+
+    baristaLoginBackdrop.addEventListener("click", (event) => {
+      if (event.target === baristaLoginBackdrop) baristaLoginBackdrop.hidden = true;
+    });
+
+    baristaDeskBackdrop.addEventListener("click", (event) => {
+      if (event.target === baristaDeskBackdrop) baristaDeskBackdrop.hidden = true;
+    });
+
+    baristaLoginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const user = baristaUsernameInput.value.trim().toLowerCase();
+      const pass = baristaPasswordInput.value.trim();
+      const account = BARISTA_ACCOUNTS[user];
+
+      if (!account || account.password !== pass) {
+        loginFeedback.textContent = "Username atau password barista salah.";
+        return;
+      }
+
+      setLoggedBarista({ username: user, displayName: account.displayName });
+      baristaLoginForm.reset();
+      loginFeedback.textContent = "";
+      baristaLoginBackdrop.hidden = true;
+      renderBaristaUI();
+      baristaDeskBackdrop.hidden = false;
+    });
+
+    logoutBaristaBtn.addEventListener("click", () => {
+      setLoggedBarista(null);
+      baristaDeskBackdrop.hidden = true;
+      baristaToast.hidden = true;
+      renderBaristaUI();
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "Suara Bel: Aktif" : "Suara Bel: Mati";
+    });
+
+    clearDoneBtn.addEventListener("click", () => {
+      const remaining = loadOrders().filter((ord) => ord.status !== "selesai");
+      saveOrders(remaining);
+      renderBaristaUI();
+      if (orderChannel) {
+        orderChannel.postMessage({ type: "ORDERS_UPDATED" });
+      }
+    });
+
+    if (orderChannel) {
+      orderChannel.addEventListener("message", (event) => {
+        if (event.data && event.data.type === "NEW_ORDER") {
+          renderBaristaUI();
+          showBaristaNotification(event.data.order);
+        } else if (event.data && event.data.type === "ORDERS_UPDATED") {
+          renderBaristaUI();
+        }
+      });
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === ORDERS_STORAGE_KEY) {
+        const latest = loadOrders()[0];
+        renderBaristaUI();
+        if (latest && latest.status === "menunggu") {
+          showBaristaNotification(latest);
+        }
+      }
+    });
+
+    // Inisialisasi awal
+    renderMenu();
+    renderCart();
+    renderPaymentDetail();
+    renderBaristaUI();
+  </script>
+</body>
+</html>
